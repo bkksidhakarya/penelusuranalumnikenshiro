@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penelusuran Alumni SMK Negeri 1 Giritontro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { background-color: #f4f6f9; color: #333; }
+        .card { border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: none; }
+        .card-header { background-color: #0d6efd; color: white; border-top-left-radius: 12px; border-top-right-radius: 12px; }
+        .form-label { font-weight: 600; }
+        .required::after { content: " *"; color: red; }
+        .section-title { background-color: #e9ecef; padding: 10px 15px; border-left: 5px solid #0d6efd; font-weight: bold; margin-bottom: 20px; border-radius: 0 4px 4px 0; }
+        .hidden-section { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            
+            <div class="card mb-4 text-center">
+                <div class="card-body py-4">
+                    <h5 class="text-uppercase fw-bold text-secondary mb-1">Pemerintah Provinsi Jawa Tengah</h5>
+                    <h6 class="text-uppercase fw-bold text-secondary mb-3">Dinas Pendidikan</h6>
+                    <h3 class="fw-bold text-primary mb-1">SMK NEGERI 1 GIRITONTRO</h3>
+                    <p class="text-muted small mb-0">Jalan Raya Giritontro - Pracimantoro Km. 4, Giritontro, Kabupaten Wonogiri, Jawa Tengah 57676</p>
+                    <p class="text-muted small mb-0">Telepon: 0273-4631033 | Laman: smkn1giritontro.sch.id | Pos-el: smkn1gro@yahoo.co.id</p>
+                    <hr class="my-3">
+                    <h4 class="fw-bold text-dark mb-0">PENELUSURAN ALUMNI</h4>
+                </div>
+            </div>
+
+            <form id="alumniForm">
+                <div class="card mb-4">
+                    <div class="card-body p-4">
+                        
+                        <div class="mb-3">
+                            <label for="email" class="form-label required">1. Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="namaLengkap" class="form-label required">2. NAMA LENGKAP ALUMNI</label>
+                            <input type="text" class="form-control" id="namaLengkap" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="nik" class="form-label required">3. NIK</label>
+                            <input type="text" class="form-control" id="nik" pattern="[0-9]+" minlength="16" maxlength="16" placeholder="16 digit angka NIK" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label required">4. Jenis Kelamin</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="jenisKelamin" id="jkL" value="Laki - Laki" required>
+                                <label class="form-check-label" for="jkL">Laki - Laki</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="jenisKelamin" id="jkP" value="Perempuan" required>
+                                <label class="form-check-label" for="jkP">Perempuan</label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label required">5. KOMPETENSI KEAHLIAN/JURUSAN</label>
+                            <select class="form-select" id="jurusan" required>
+                                <option value="" selected disabled>-- Pilih Kompetensi Keahlian --</option>
+                                <option value="NKPI">NKPI</option>
+                                <option value="TJKT">TJKT</option>
+                                <option value="TEI">TEI</option>
+                                <option value="TAV">TAV</option>
+                                <option value="BUSANA">BUSANA</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="tahunLulus" class="form-label required">6. TAHUN LULUS</label>
+                            <input type="number" class="form-control" id="tahunLulus" min="1990" max="2030" placeholder="Contoh: 2024" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="alamatSekarang" class="form-label required">7. Alamat Sekarang</label>
+                            <textarea class="form-control" id="alamatSekarang" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="nomorWa" class="form-label required">8. Nomor WA/Telepon</label>
+                            <input type="tel" class="form-control" id="nomorWa" placeholder="Contoh: 081234567890" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="alamatEmailAlt" class="form-label required">9. Alamat E-mail</label>
+                            <input type="email" class="form-control" id="alamatEmailAlt" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label required">10. KEGIATAN SETELAH LULUS</label>
+                            <select class="form-select text-primary fw-bold" id="kegiatan" onchange="handleAlurKegiatan()" required>
+                                <option value="" selected disabled>-- Pilih Kegiatan Setelah Lulus --</option>
+                                <option value="BEKERJA">BEKERJA</option>
+                                <option value="KULIAH">KULIAH</option>
+                                <option value="WIRAUSAHA">WIRAUSAHA</option>
+                                <option value="BELUM BEKERJA/BELUM KULIAH">BELUM BEKERJA/BELUM KULIAH</option>
+                            </select>
+                        </div>
+
+                        <div id="sectionBekerja" class="hidden-section">
+                            <div class="section-title">JIKA ALUMNI SUDAH BEKERJA ISI DATA DIBAWAH INI</div>
+                            <div class="mb-3">
+                                <label for="namaPerusahaan" class="form-label required">11. NAMA PERUSAHAAN/INDUSTRI/LEMBAGA</label>
+                                <input type="text" class="form-control" id="namaPerusahaan">
+                            </div>
+                            <div class="mb-3">
+                                <label for="alamatPerusahaan" class="form-label required">12. ALAMAT PERUSAHAAN/INDUSTRI/LEMBAGA</label>
+                                <textarea class="form-control" id="alamatPerusahaan" rows="2"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="telpPerusahaan" class="form-label required">13. NOMOR TELEPON PERUSAHAAN (jika tidak mengetahui beri tanda strip -)</label>
+                                <input type="text" class="form-control" id="telpPerusahaan" value="-">
+                            </div>
+                            <div class="mb-3">
+                                <label for="sektorPerusahaan" class="form-label required">14. SEKTOR PERUSAHAAN/INDUSTRI</label>
+                                <input type="text" class="form-control" id="sektorPerusahaan" placeholder="Contoh: Manufaktur, IT, Jasa">
+                            </div>
+                            <div class="mb-3">
+                                <label for="masukKerja" class="form-label required">15. BULAN DAN TAHUN MASUK KERJA</label>
+                                <input type="month" class="form-control" id="masukKerja">
+                            </div>
+                        </div>
+
+                        <div id="sectionKuliah" class="hidden-section">
+                            <div class="section-title">JIKA ALUMNI KULIAH ISI DATA DIBAWAH INI</div>
+                            <div class="mb-3">
+                                <label for="namaPt" class="form-label required">16. NAMA PERGURUAN TINGGI</label>
+                                <input type="text" class="form-control" id="namaPt">
+                            </div>
+                            <div class="mb-3">
+                                <label for="alamatPt" class="form-label required">17. ALAMAT PERGURUAN TINGGI</label>
+                                <textarea class="form-control" id="alamatPt" rows="2"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="fakultasJurusan" class="form-label required">18. FAKULTAS/JURUSAN</label>
+                                <input type="text" class="form-control" id="fakultasJurusan">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label required">19. JENJANG</label>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-check"><input class="form-check-input" type="radio" name="jenjang" id="j1" value="D1"><label class="form-check-label" for="j1">D1</label></div>
+                                        <div class="form-check"><input class="form-check-input" type="radio" name="jenjang" id="j2" value="D2"><label class="form-check-label" for="j2">D2</label></div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check"><input class="form-check-input" type="radio" name="jenjang" id="j3" value="D3"><label class="form-check-label" for="j3">D3</label></div>
+                                        <div class="form-check"><input class="form-check-input" type="radio" name="jenjang" id="j4" value="D4"><label class="form-check-label" for="j4">D4</label></div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check"><input class="form-check-input" type="radio" name="jenjang" id="j5" value="S1"><label class="form-check-label" for="j5">S1</label></div>
+                                        <div class="form-check"><input class="form-check-input" type="radio" name="jenjang" id="jLain" value="Lainnya"><label class="form-check-label" for="jLain">Yang lain</label></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="masukKuliah" class="form-label required">20. BULAN DAN TAHUN MASUK KULIAH</label>
+                                <input type="month" class="form-control" id="masukKuliah">
+                            </div>
+                        </div>
+
+                        <div id="sectionWirausaha" class="hidden-section">
+                            <div class="section-title">JIKA ALUMNI BERWIRAUSAHA ISI DATA DIBAWAH INI</div>
+                            <div class="mb-3">
+                                <label for="namaUsaha" class="form-label required">21. NAMA USAHA</label>
+                                <input type="text" class="form-control" id="namaUsaha">
+                            </div>
+                            <div class="mb-3">
+                                <label for="alamatUsaha" class="form-label required">22. ALAMAT USAHA</label>
+                                <textarea class="form-control" id="alamatUsaha" rows="2"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="telpUsaha" class="form-label required">23. NOMER TELEPON TEMPAT USAHA (jika tidak ada beri tanda strip -)</label>
+                                <input type="text" class="form-control" id="telpUsaha" value="-">
+                            </div>
+                            <div class="mb-3">
+                                <label for="bidangUsaha" class="form-label required">24. BIDANG USAHA</label>
+                                <input type="text" class="form-control" id="bidangUsaha">
+                            </div>
+                            <div class="mb-3">
+                                <label for="jumlahKaryawan" class="form-label required">25. JUMLAH KARYAWAN</label>
+                                <input type="number" class="form-control" id="jumlahKaryawan" min="0">
+                            </div>
+                            <div class="mb-3">
+                                <label for="bukaUsaha" class="form-label required">26. BULAN DAN TAHUN MEMBUKA USAHA</label>
+                                <input type="month" class="form-control" id="bukaUsaha">
+                            </div>
+                        </div>
+
+                        <div id="sectionBelumKerja" class="hidden-section">
+                            <div class="section-title">JIKA ALUMNI BELUM BEKERJA ISI DATA DIBAWAH INI</div>
+                            <div class="mb-3">
+                                <label class="form-label required">27. Kegiatan apa yang anda lakukan sekarang</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="kegiatanSekarang" id="ks1" value="Mencari Pekerjaan">
+                                    <label class="form-check-label" for="ks1">Mencari Pekerjaan</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="kegiatanSekarang" id="ks2" value="Mencari Perguruan Tinggi">
+                                    <label class="form-check-label" for="ks2">Mencari Perguruan Tinggi</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="kegiatanSekarang" id="ks3" value="Lainnya">
+                                    <label class="form-check-label" for="ks3">Yang lain</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-4 mb-3 mb-md-0">
+                                <button type="button" id="btnSubmit" class="btn btn-primary btn-lg w-100" onclick="submitToGoogleSheets()">
+                                    <i class="fa-solid fa-paper-plane me-1"></i> Kirim Data Alumni
+                                </button>
+                            </div>
+                            <div class="col-md-3 mb-3 mb-md-0">
+                                <button type="button" id="btnKirimDataOnly" class="btn btn-warning text-dark fw-bold w-100" onclick="submitToGoogleSheets()">
+                                    <i class="fa-solid fa-cloud-arrow-up me-1"></i> Kirim Data
+                                </button>
+                            </div>
+                            <div class="col-md-5 d-grid gap-2 d-md-flex justify-content-md-end">
+                                <button type="button" class="btn btn-success" onclick="downloadExcel()">
+                                    <i class="fa-solid fa-file-excel me-1"></i> Excel
+                                </button>
+                                <button type="button" class="btn btn-danger" onclick="downloadPDF()">
+                                    <i class="fa-solid fa-file-pdf me-1"></i> PDF
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </form>
+            
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+
+<script>
+    // URL WEB APP DARI GOOGLE APPS SCRIPT TELAH DIPERBARUI
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxuuMcSh36KIHRzi6roLwT_uAhheFLqLcltUVGBmpi8EjvYmoaXxPE2IemOBLYiWYse/exec";
+
+    function handleAlurKegiatan() {
+        const kegiatan = document.getElementById('kegiatan').value;
+        
+        document.getElementById('sectionBekerja').className = 'hidden-section';
+        document.getElementById('sectionKuliah').className = 'hidden-section';
+        document.getElementById('sectionWirausaha').className = 'hidden-section';
+        document.getElementById('sectionBelumKerja').className = 'hidden-section';
+        
+        setRequiredForSection('sectionBekerja', false);
+        setRequiredForSection('sectionKuliah', false);
+        setRequiredForSection('sectionWirausaha', false);
+
+        if (kegiatan === 'BEKERJA') {
+            document.getElementById('sectionBekerja').className = 'mb-4';
+            setRequiredForSection('sectionBekerja', true);
+        } else if (kegiatan === 'KULIAH') {
+            document.getElementById('sectionKuliah').className = 'mb-4';
+            setRequiredForSection('sectionKuliah', true);
+        } else if (kegiatan === 'WIRAUSAHA') {
+            document.getElementById('sectionWirausaha').className = 'mb-4';
+            setRequiredForSection('sectionWirausaha', true);
+        } else if (kegiatan === 'BELUM BEKERJA/BELUM KULIAH') {
+            document.getElementById('sectionBelumKerja').className = 'mb-4';
+        }
+    }
+
+    function setRequiredForSection(sectionId, isRequired) {
+        const section = document.getElementById(sectionId);
+        const inputs = section.querySelectorAll('input, textarea, select');
+        inputs.forEach(input => {
+            if (input.type !== 'radio' && input.type !== 'checkbox') {
+                input.required = isRequired;
+            }
+        });
+    }
+
+    function collectFormData() {
+        const jkEl = document.querySelector('input[name="jenisKelamin"]:checked');
+        const jenjangEl = document.querySelector('input[name="jenjang"]:checked');
+        
+        let kegiatanSekarangArr = [];
+        document.querySelectorAll('input[name="kegiatanSekarang"]:checked').forEach(cb => {
+            kegiatanSekarangArr.push(cb.value);
+        });
+
+        return {
+            "Timestamp": new Date().toLocaleString('id-ID'),
+            "Email": document.getElementById('email').value,
+            "Nama Lengkap": document.getElementById('namaLengkap').value,
+            "NIK": document.getElementById('nik').value,
+            "Jenis Kelamin": jkEl ? jkEl.value : '',
+            "Jurusan": document.getElementById('jurusan').value,
+            "Tahun Lulus": document.getElementById('tahunLulus').value,
+            "Alamat Sekarang": document.getElementById('alamatSekarang').value,
+            "Nomor WA": document.getElementById('nomorWa').value,
+            "Email Alternatif": document.getElementById('alamatEmailAlt').value,
+            "Kegiatan Setelah Lulus": document.getElementById('kegiatan').value,
+            
+            "Nama Perusahaan": document.getElementById('namaPerusahaan').value || '-',
+            "Alamat Perusahaan": document.getElementById('alamatPerusahaan').value || '-',
+            "Telp Perusahaan": document.getElementById('telpPerusahaan').value || '-',
+            "Sektor Perusahaan": document.getElementById('sektorPerusahaan').value || '-',
+            "Bulan Masuk Kerja": document.getElementById('masukKerja').value || '-',
+            
+            "Nama PT": document.getElementById('namaPt').value || '-',
+            "Alamat PT": document.getElementById('alamatPt').value || '-',
+            "Fakultas/Jurusan PT": document.getElementById('fakultasJurusan').value || '-',
+            "Jenjang Kuliah": jenjangEl ? jenjangEl.value : '-',
+            "Bulan Masuk Kuliah": document.getElementById('masukKuliah').value || '-',
+            
+            "Nama Usaha": document.getElementById('namaUsaha').value || '-',
+            "Alamat Usaha": document.getElementById('alamatUsaha').value || '-',
+            "Telp Usaha": document.getElementById('telpUsaha').value || '-',
+            "Bidang Usaha": document.getElementById('bidangUsaha').value || '-',
+            "Jumlah Karyawan": document.getElementById('jumlahKaryawan').value || '-',
+            "Bulan Buka Usaha": document.getElementById('bukaUsaha').value || '-',
+            
+            "Kegiatan Saat Ini (Jika Belum Kerja)": kegiatanSekarangArr.join(', ') || '-'
+        };
+    }
+
+    function submitToGoogleSheets() {
+        const form = document.getElementById('alumniForm');
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        if (WEB_APP_URL === "ISI_DENGAN_URL_WEB_APP_ANDA" || WEB_APP_URL === "") {
+            alert("Oops! URL Google Apps Script belum dikonfigurasi pada kode HTML.");
+            return;
+        }
+
+        const btn = document.getElementById('btnSubmit');
+        const btnOnly = document.getElementById('btnKirimDataOnly');
+        
+        btn.disabled = true;
+        btnOnly.disabled = true;
+        
+        const originalBtnText = btn.innerHTML;
+        const originalBtnOnlyText = btnOnly.innerHTML;
+        
+        btn.innerHTML = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>...`;
+        btnOnly.innerHTML = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>...`;
+
+        const data = collectFormData();
+
+        fetch(WEB_APP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        })
+        .then(() => {
+            alert("Selamat! Data Alumni berhasil tersimpan di Google Sheets.");
+            form.reset();
+            handleAlurKegiatan();
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            alert("Terjadi kesalahan sistem saat mengirim data.");
+        })
+        .finally(() => {
+            btn.disabled = false;
+            btnOnly.disabled = false;
+            btn.innerHTML = originalBtnText;
+            btnOnly.innerHTML = originalBtnOnlyText;
+        });
+    }
+
+    function downloadExcel() {
+        const form = document.getElementById('alumniForm');
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+        const data = collectFormData();
+        const worksheet = XLSX.utils.json_to_sheet([data]);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, "Data Alumni");
+        XLSX.writeFile(workbook, `Penelusuran_Alumni_${data['Nama Lengkap'].replace(/\s+/g, '_')}.xlsx`);
+    }
+
+    function downloadPDF() {
+        const form = document.getElementById('alumniForm');
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+        const data = collectFormData();
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "bold");
+        doc.text("PEMERINTAH PROVINSI JAWA TENGAH", 105, 15, { align: "center" });
+        doc.text("DINAS PENDIDIKAN", 105, 20, { align: "center" });
+        doc.setFontSize(14);
+        doc.text("SMK NEGERI 1 GIRITONTRO", 105, 27, { align: "center" });
+        doc.setFontSize(8);
+        doc.setFont("helvetica", "normal");
+        doc.text("Jalan Raya Giritontro - Pracimantoro Km. 4, Giritontro, Wonogiri, Jawa Tengah 57676", 105, 32, { align: "center" });
+        doc.line(15, 35, 195, 35);
+
+        doc.setFontSize(12);
+        doc.setFont("helvetica", "bold");
+        doc.text("BUKTI RESPONS PENELUSURAN ALUMNI", 105, 45, { align: "center" });
+
+        const tableRows = [];
+        for (const key in data) {
+            tableRows.push([key, data[key]]);
+        }
+
+        doc.autoTable({
+            startY: 52,
+            head: [['Pertanyaan / Field', 'Jawaban / Isi']],
+            body: tableRows,
+            theme: 'striped',
+            headStyles: { fillColor: [13, 110, 253] },
+            styles: { fontSize: 9, cellPadding: 3 },
+            columnStyles: {
+                0: { fontStyle: 'bold', width: 70 },
+                1: { width: 110 }
+            }
+        });
+
+        doc.save(`Penelusuran_Alumni_${data['Nama Lengkap'].replace(/\s+/g, '_')}.pdf`);
+    }
+</script>
+
+</body>
+</html>
